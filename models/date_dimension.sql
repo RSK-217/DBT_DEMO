@@ -7,7 +7,7 @@ WITH CTE AS (
         {{get_day_type('STARTED_AT')}} AS DAY_TYPE,
         {{get_season('STARTED_AT')}} AS Season
     from 
-    {{ source('demo', 'bike')}}
+    {{ ref('stage_bike') }}
     where STARTED_AT != 'started_at'
 )
 
